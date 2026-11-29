@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Library - Greenfield University</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Greenfield University</div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/library">Digital Library</a>
+        </nav>
+    </header>
+
+    <section class="library-hero">
+        <h1>Digital Library</h1>
+        <p>Discover knowledge. Explore. Learn. Grow.</p>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for books..."
+            onkeyup="searchBooks()">
+    </section>
+
+    <main class="library-container">
+
+        <h2>Available Books</h2>
+
+        <div class="cards" id="bookList">
+
+            <div class="card book">
+                <h3>Python Programming</h3>
+                <p>Category: Programming</p>
+                <p>Learn Python fundamentals and coding.</p>
+            </div>
+
+            <div class="card book">
+                <h3>Database Management Systems</h3>
+                <p>Category: Database</p>
+                <p>Understand databases and SQL concepts.</p>
+            </div>
+
+            <div class="card book">
+                <h3>Computer Networks</h3>
+                <p>Category: Networking</p>
+                <p>Learn network communication and protocols.</p>
+            </div>
+
+            <div class="card book">
+                <h3>Data Structures</h3>
+                <p>Category: Programming</p>
+                <p>Explore arrays, stacks, queues and trees.</p>
+            </div>
+
+            <div class="card book">
+                <h3>Operating Systems</h3>
+                <p>Category: Computer Science</p>
+                <p>Understand processes and memory management.</p>
+            </div>
+
+        </div>
+
+        <p id="noResults" style="display:none;">
+            No books found.
+        </p>
+
+        <a href="/" class="btn">Back to Home</a>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Greenfield University Digital Library</p>
+    </footer>
+
+    <script>
+        function searchBooks() {
+            let input = document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            let books = document.querySelectorAll(".book");
+            let found = 0;
+
+            books.forEach(function(book) {
+                let text = book.innerText.toLowerCase();
+
+                if (text.includes(input)) {
+                    book.style.display = "block";
+                    found++;
+                } else {
+                    book.style.display = "none";
+                }
+            });
+
+            document.getElementById("noResults").style.display =
+                found === 0 ? "block" : "none";
+        }
+    </script>
+
+</body>
+</html>
