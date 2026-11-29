@@ -4,104 +4,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Library - Greenfield University</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <title>Digital Library | Greenfield University</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-    <header>
-        <div class="logo">Greenfield University</div>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/library">Digital Library</a>
-        </nav>
-    </header>
+<header class="navbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">G</span>
+        <span>GREENFIELD <small>UNIVERSITY</small></span>
+    </a>
 
-    <section class="library-hero">
-        <h1>Digital Library</h1>
-        <p>Discover knowledge. Explore. Learn. Grow.</p>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/library" class="active">Digital Library</a>
+    </nav>
 
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search for books..."
-            onkeyup="searchBooks()">
-    </section>
+    <a href="/" class="nav-button">← Home</a>
+</header>
 
-    <main class="library-container">
+<section class="library-hero">
+    <span class="eyebrow">EXPLORE. DISCOVER. LEARN.</span>
+    <h1>Digital <span>Library</span></h1>
+    <p>Discover books and explore knowledge across different subjects.</p>
 
+    <div class="search-box">
+        <span>🔎</span>
+        <input type="text" id="searchInput"
+               placeholder="Search books or subjects..."
+               oninput="filterBooks()">
+    </div>
+</section>
+
+<main class="library-container">
+
+    <div class="section-heading library-heading">
+        <span class="eyebrow">YOUR LEARNING COLLECTION</span>
         <h2>Available Books</h2>
+        <p>Choose a subject and find your next learning resource.</p>
+    </div>
 
-        <div class="cards" id="bookList">
+    <div class="category-list">
+        <button class="category-btn selected" onclick="filterCategory('All', this)">All Books</button>
+        <button class="category-btn" onclick="filterCategory('Programming', this)">Programming</button>
+        <button class="category-btn" onclick="filterCategory('Database', this)">Database</button>
+        <button class="category-btn" onclick="filterCategory('Networking', this)">Networking</button>
+        <button class="category-btn" onclick="filterCategory('Computer Science', this)">Computer Science</button>
+    </div>
 
-            <div class="card book">
+    <div class="book-grid" id="bookList">
+
+        <article class="book-card" data-category="Programming">
+            <div class="book-cover cover-blue">🐍<span>PROGRAMMING</span></div>
+            <div class="book-info">
+                <span class="book-category">PROGRAMMING</span>
                 <h3>Python Programming</h3>
-                <p>Category: Programming</p>
-                <p>Learn Python fundamentals and coding.</p>
+                <p>Learn Python fundamentals, syntax, variables and coding concepts.</p>
+                <div class="book-footer">
+                    <span>Beginner Friendly</span>
+                    <span>01</span>
+                </div>
             </div>
+        </article>
 
-            <div class="card book">
+        <article class="book-card" data-category="Database">
+            <div class="book-cover cover-purple">🗄️<span>DATABASE</span></div>
+            <div class="book-info">
+                <span class="book-category">DATABASE</span>
                 <h3>Database Management Systems</h3>
-                <p>Category: Database</p>
-                <p>Understand databases and SQL concepts.</p>
+                <p>Understand database concepts, SQL queries and data management.</p>
+                <div class="book-footer">
+                    <span>Academic Resource</span>
+                    <span>02</span>
+                </div>
             </div>
+        </article>
 
-            <div class="card book">
+        <article class="book-card" data-category="Networking">
+            <div class="book-cover cover-green">🌐<span>NETWORKING</span></div>
+            <div class="book-info">
+                <span class="book-category">NETWORKING</span>
                 <h3>Computer Networks</h3>
-                <p>Category: Networking</p>
-                <p>Learn network communication and protocols.</p>
+                <p>Explore network communication, protocols and connectivity.</p>
+                <div class="book-footer">
+                    <span>Academic Resource</span>
+                    <span>03</span>
+                </div>
             </div>
+        </article>
 
-            <div class="card book">
+        <article class="book-card" data-category="Programming">
+            <div class="book-cover cover-orange">💻<span>DATA STRUCTURES</span></div>
+            <div class="book-info">
+                <span class="book-category">PROGRAMMING</span>
                 <h3>Data Structures</h3>
-                <p>Category: Programming</p>
-                <p>Explore arrays, stacks, queues and trees.</p>
+                <p>Explore arrays, stacks, queues, linked lists and trees.</p>
+                <div class="book-footer">
+                    <span>Core Subject</span>
+                    <span>04</span>
+                </div>
             </div>
+        </article>
 
-            <div class="card book">
+        <article class="book-card" data-category="Computer Science">
+            <div class="book-cover cover-dark">⚙️<span>COMPUTER SCIENCE</span></div>
+            <div class="book-info">
+                <span class="book-category">COMPUTER SCIENCE</span>
                 <h3>Operating Systems</h3>
-                <p>Category: Computer Science</p>
-                <p>Understand processes and memory management.</p>
+                <p>Understand processes, memory management and operating systems.</p>
+                <div class="book-footer">
+                    <span>Core Subject</span>
+                    <span>05</span>
+                </div>
             </div>
+        </article>
 
-        </div>
+    </div>
 
-        <p id="noResults" style="display:none;">
-            No books found.
-        </p>
+    <p id="noResults" class="no-results" style="display:none;">
+        No books found. Try another search or category.
+    </p>
 
-        <a href="/" class="btn">Back to Home</a>
+</main>
 
-    </main>
+<footer>
+    <h3>Greenfield University</h3>
+    <p>Instant Library – Your Gateway to Knowledge.</p>
+    <p class="copyright">© 2026 Greenfield University. All rights reserved.</p>
+</footer>
 
-    <footer>
-        <p>© 2026 Greenfield University Digital Library</p>
-    </footer>
+<script>
+    let selectedCategory = "All";
 
-    <script>
-        function searchBooks() {
-            let input = document.getElementById("searchInput")
-                .value.toLowerCase();
+    function filterBooks() {
+        const search = document.getElementById("searchInput")
+            .value.toLowerCase();
 
-            let books = document.querySelectorAll(".book");
-            let found = 0;
+        const books = document.querySelectorAll(".book-card");
+        let count = 0;
 
-            books.forEach(function(book) {
-                let text = book.innerText.toLowerCase();
+        books.forEach(book => {
+            const text = book.innerText.toLowerCase();
+            const category = book.dataset.category;
 
-                if (text.includes(input)) {
-                    book.style.display = "block";
-                    found++;
-                } else {
-                    book.style.display = "none";
-                }
-            });
+            const matchesSearch = text.includes(search);
+            const matchesCategory =
+                selectedCategory === "All" ||
+                category === selectedCategory;
 
-            document.getElementById("noResults").style.display =
-                found === 0 ? "block" : "none";
-        }
-    </script>
+            if (matchesSearch && matchesCategory) {
+                book.style.display = "block";
+                count++;
+            } else {
+                book.style.display = "none";
+            }
+        });
+
+        document.getElementById("noResults").style.display =
+            count === 0 ? "block" : "none";
+    }
+
+    function filterCategory(category, button) {
+        selectedCategory = category;
+
+        document.querySelectorAll(".category-btn").forEach(btn => {
+            btn.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+        filterBooks();
+    }
+</script>
 
 </body>
 </html>
