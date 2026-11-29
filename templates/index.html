@@ -1,48 +1,110 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Greenfield University</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <title>Greenfield University | Digital Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <header>
-        <div class="logo">Greenfield University</div>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/library">Digital Library</a>
-        </nav>
-    </header>
-    <section class="hero">
-        <h1>Welcome to Greenfield University</h1>
-        <h2>Your Knowledge, Your Future</h2>
+
+<header class="navbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">G</span>
+        <span>GREENFIELD <small>UNIVERSITY</small></span>
+    </a>
+
+    <nav>
+        <a href="/" class="active">Home</a>
+        <a href="/library">Digital Library</a>
+    </nav>
+
+    <a href="/library" class="nav-button">Explore Books →</a>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">YOUR CAMPUS. YOUR KNOWLEDGE.</span>
+
+        <h1>Discover a World of<br><span>Knowledge.</span></h1>
+
         <p>
-            Explore books, educational materials and digital
-            learning resources in one place.
+            Welcome to Greenfield University's Instant Library.
+            Explore learning resources, discover new subjects
+            and make learning easier.
         </p>
-        <a class="btn" href="/library">Explore Digital Library</a>
-    </section>
-    <section class="features">
-        <h2>Explore Our Learning Resources</h2>
-        <div class="cards">
-            <div class="card">
-                <h3>📚 Digital Books</h3>
-                <p>Explore educational books and study materials.</p>
-            </div>
-            <div class="card">
-                <h3>💻 Technology</h3>
-                <p>Learn programming and computer science.</p>
-            </div>
-            <div class="card">
-                <h3>🎓 Learning</h3>
-                <p>Discover resources to improve your knowledge.</p>
-            </div>
+
+        <div class="hero-actions">
+            <a href="/library" class="primary-button">Explore Library →</a>
+            <a href="#about" class="secondary-button">Learn More</a>
         </div>
-    </section>
-    <footer>
-        <p>© 2026 Greenfield University Digital Library</p>
-    </footer>
+    </div>
+
+    <div class="hero-visual">
+        <div class="book-illustration">
+            <div class="book-symbol">📚</div>
+            <h3>Knowledge is Power</h3>
+            <p>Read. Learn. Grow.</p>
+        </div>
+        <div class="floating-note">✦ Learn something new today</div>
+    </div>
+</section>
+
+<section class="stats">
+    <div>
+        <h2>05+</h2>
+        <p>Featured Books</p>
+    </div>
+    <div>
+        <h2>04+</h2>
+        <p>Learning Areas</p>
+    </div>
+    <div>
+        <h2>24/7</h2>
+        <p>Explore Anytime</p>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="section-heading">
+        <span class="eyebrow">LEARN WITHOUT LIMITS</span>
+        <h2>Everything You Need to Learn</h2>
+        <p>Find useful academic resources in one convenient place.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>Digital Resources</h3>
+            <p>Explore educational books and learning materials.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <h3>Easy Discovery</h3>
+            <p>Find books quickly using the library search feature.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🎓</div>
+            <h3>Student Learning</h3>
+            <p>Discover resources across different academic subjects.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <h2>Ready to Explore?</h2>
+    <p>Your next learning discovery is just one click away.</p>
+    <a href="/library" class="primary-button">Visit Digital Library →</a>
+</section>
+
+<footer>
+    <h3>Greenfield University</h3>
+    <p>Instant Library – Your Gateway to Knowledge.</p>
+    <p class="copyright">© 2026 Greenfield University. All rights reserved.</p>
+</footer>
+
 </body>
 </html>
