@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenfield University</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo">Greenfield University</div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/library">Digital Library</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <h1>Welcome to Greenfield University</h1>
+        <h2>Your Knowledge, Your Future</h2>
+        <p>
+            Explore books, educational materials and digital
+            learning resources in one place.
+        </p>
+        <a class="btn" href="/library">Explore Digital Library</a>
+    </section>
+    <section class="features">
+        <h2>Explore Our Learning Resources</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>📚 Digital Books</h3>
+                <p>Explore educational books and study materials.</p>
+            </div>
+            <div class="card">
+                <h3>💻 Technology</h3>
+                <p>Learn programming and computer science.</p>
+            </div>
+            <div class="card">
+                <h3>🎓 Learning</h3>
+                <p>Discover resources to improve your knowledge.</p>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>© 2026 Greenfield University Digital Library</p>
+    </footer>
+</body>
+</html>
