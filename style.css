@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+    color: #26352d;
+}
+header {
+    background: #145c3a;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+.hero, .library-hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: #dcefe2;
+}
+.hero h1, .library-hero h1 {
+    color: #145c3a;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    margin-bottom: 15px;
+}
+
+.hero p, .library-hero p {
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    background: #145c3a;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+.btn:hover {
+    background: #0c4028;
+}
+
+.features, .library-container {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.features h2, .library-container h2 {
+    margin-bottom: 30px;
+    color: #145c3a;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    text-align: left;
+}
+
+.card h3 {
+    color: #145c3a;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+#searchInput {
+    width: 90%;
+    max-width: 500px;
+    padding: 14px;
+    border: 1px solid #aaa;
+    border-radius: 7px;
+    font-size: 16px;
+    margin-top: 15px;
+}
+footer {
+    background: #145c3a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+    nav a {
+        margin: 0 8px;
+    }
+    .hero h1, .library-hero h1 {
+        font-size: 28px;
+    }
+}
